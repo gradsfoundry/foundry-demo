@@ -1,0 +1,16 @@
+# Checks every pull request with the Grads Foundry grader, and comments with your progress.
+# The grader itself lives in gradsfoundry/foundry-grader.
+name: Grade
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+  actions: read
+
+jobs:
+  grade:
+    uses: gradsfoundry/foundry-grader/.github/workflows/grade.yml@main
